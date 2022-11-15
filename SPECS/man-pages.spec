@@ -8,7 +8,7 @@
 Summary: Linux kernel and C library user-space interface documentation
 Name: man-pages
 Version: 5.10
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPL+ and GPLv2+ and BSD and MIT and Copyright only and IEEE
 URL: http://www.kernel.org/doc/man-pages/
 Source: http://www.kernel.org/pub/linux/docs/man-pages/man-pages-%{version}.tar.xz
@@ -42,6 +42,10 @@ BuildArch: noarch
 # https://bugzilla.kernel.org/show_bug.cgi?id=53781
 Patch21: man-pages-3.42-close.patch
 
+# resolves: #2059981
+# https://lore.kernel.org/linux-man/920642e4bc7b60c19962187b266dfc0ee4ac7f27.camel@redhat.com/
+Patch22: man-pages-5.10-subid.patch
+
 %description
 A large collection of manual pages from the Linux Documentation Project (LDP).
 
@@ -49,6 +53,7 @@ A large collection of manual pages from the Linux Documentation Project (LDP).
 %setup -q -a 1 -a 2
 
 %patch21 -p1
+%patch22 -p1
 
 # rename posix README so we don't have conflict
 mv %{posix_name}/README %{posix_name}/%{posix_name_rel}.README
@@ -114,6 +119,10 @@ fi
 %{_mandir}/man*/*
 
 %changelog
+* Tue Aug 23 2022 Nikola Forró <nforro@redhat.com> - 5.10-5
+- nsswitch.conf.5: Mention subid database
+  resolves: #2059981
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 5.10-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
